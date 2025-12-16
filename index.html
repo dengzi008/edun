@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加密货币新人教育</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>加密货币新人教育</h1>
+      <p class="subhead">点击任意星球，了解五大主流加密货币</p>
+    </header>
+
+    <section class="galaxy-area">
+      <div class="galaxy-container">
+        <!-- 中心区域 -->
+        <div class="center-core">
+          <div class="core-glow"></div>
+          <div class="core-text">点击星球<br/>开始探索</div>
+        </div>
+
+        <!-- 五个加密货币星球 -->
+        <div class="planet planet-btc" data-coin="btc" onclick="handlePlanetClick('btc')">
+          <div class="planet-glow"></div>
+          <div class="planet-icon">₿</div>
+          <div class="planet-name">BTC</div>
+        </div>
+
+        <div class="planet planet-eth" data-coin="eth" onclick="handlePlanetClick('eth')">
+          <div class="planet-glow"></div>
+          <div class="planet-icon">Ξ</div>
+          <div class="planet-name">ETH</div>
+        </div>
+
+        <div class="planet planet-sol" data-coin="sol" onclick="handlePlanetClick('sol')">
+          <div class="planet-glow"></div>
+          <div class="planet-icon">◎</div>
+          <div class="planet-name">SOL</div>
+        </div>
+
+        <div class="planet planet-xrp" data-coin="xrp" onclick="handlePlanetClick('xrp')">
+          <div class="planet-glow"></div>
+          <div class="planet-icon">✕</div>
+          <div class="planet-name">XRP</div>
+        </div>
+
+        <div class="planet planet-doge" data-coin="doge" onclick="handlePlanetClick('doge')">
+          <div class="planet-glow"></div>
+          <div class="planet-icon">🐕</div>
+          <div class="planet-name">DOGE</div>
+        </div>
+      </div>
+
+      <!-- 背景遮罩 -->
+      <div id="overlay" class="overlay hidden"></div>
+
+      <!-- 说明卡片 -->
+      <div id="infoCard" class="info-card hidden">
+        <button class="close-btn" id="closeBtn">×</button>
+        <div class="card-header">
+          <div class="card-icon" id="cardIcon"></div>
+          <h2 id="cardTitle"></h2>
+        </div>
+        <p class="card-description" id="cardDescription"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

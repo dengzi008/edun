@@ -1,0 +1,585 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0e1a;
+  --card: #111827;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1), transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.1), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px 48px;
+  overflow-x: hidden;
+}
+
+.page {
+  width: min(1200px, 100%);
+  display: grid;
+  gap: 32px;
+}
+
+.hero {
+  text-align: center;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 40px);
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subhead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.galaxy-area {
+  position: relative;
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+}
+
+.galaxy-container {
+  position: relative;
+  width: min(600px, 90vw);
+  height: min(600px, 90vw);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+/* 中心核心 */
+.center-core {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.2));
+  border: 2px solid rgba(139, 92, 246, 0.4);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  animation: pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.core-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
+  animation: glow 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.core-text {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 星球通用样式 */
+.planet {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  z-index: 10;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.planet:hover {
+  filter: brightness(1.2);
+  z-index: 10;
+}
+
+.planet-btc:hover {
+  transform: translateX(-50%) translateY(-5px) scale(1.15);
+}
+
+.planet-eth:hover {
+  transform: translateY(-50%) translateX(5px) scale(1.15);
+}
+
+.planet-sol:hover {
+  transform: translateX(-50%) translateY(5px) scale(1.15);
+}
+
+.planet-xrp:hover {
+  transform: translateY(-50%) translateX(-5px) scale(1.15);
+}
+
+.planet-doge:hover {
+  transform: translate(-5px, -8px) scale(1.15);
+}
+
+.planet:active {
+  transform: scale(1.05);
+}
+
+.planet-glow {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  animation: planetGlow 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.planet:hover .planet-glow {
+  opacity: 1;
+}
+
+.planet-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 48px;
+  font-weight: bold;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  user-select: none;
+}
+
+.planet-name {
+  position: absolute;
+  bottom: -28px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* BTC 星球 */
+.planet-btc {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: radial-gradient(circle at 30% 30%, #f7931a, #e67e00);
+  box-shadow: 0 0 30px rgba(247, 147, 26, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: floatBtc 4s ease-in-out infinite;
+}
+
+.planet-btc .planet-glow {
+  background: radial-gradient(circle, rgba(247, 147, 26, 0.4), transparent 70%);
+}
+
+.planet-btc .planet-icon {
+  color: #fff;
+}
+
+/* ETH 星球 */
+.planet-eth {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) translateX(0);
+  background: radial-gradient(circle at 30% 30%, #627eea, #4c63d2);
+  box-shadow: 0 0 30px rgba(98, 126, 234, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: floatEth 4s ease-in-out infinite 0.8s;
+}
+
+.planet-eth .planet-glow {
+  background: radial-gradient(circle, rgba(98, 126, 234, 0.4), transparent 70%);
+}
+
+.planet-eth .planet-icon {
+  color: #fff;
+}
+
+/* SOL 星球 */
+.planet-sol {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: radial-gradient(circle at 30% 30%, #14f195, #00d4aa);
+  box-shadow: 0 0 30px rgba(20, 241, 149, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: floatSol 4s ease-in-out infinite 1.6s;
+}
+
+.planet-sol .planet-glow {
+  background: radial-gradient(circle, rgba(20, 241, 149, 0.4), transparent 70%);
+}
+
+.planet-sol .planet-icon {
+  color: #0a0e1a;
+  font-size: 40px;
+}
+
+/* XRP 星球 */
+.planet-xrp {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%) translateX(0);
+  background: radial-gradient(circle at 30% 30%, #23292f, #1a1f24);
+  box-shadow: 0 0 30px rgba(0, 162, 255, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 162, 255, 0.6);
+  animation: floatXrp 4s ease-in-out infinite 2.4s;
+}
+
+.planet-xrp .planet-glow {
+  background: radial-gradient(circle, rgba(0, 162, 255, 0.4), transparent 70%);
+}
+
+.planet-xrp .planet-icon {
+  color: #00a2ff;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+/* DOGE 星球 */
+.planet-doge {
+  top: 15%;
+  right: 15%;
+  transform: translate(0, 0);
+  background: radial-gradient(circle at 30% 30%, #fbaa34, #d68910);
+  box-shadow: 0 0 30px rgba(251, 170, 52, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: floatDoge 4s ease-in-out infinite 3.2s;
+}
+
+.planet-doge .planet-glow {
+  background: radial-gradient(circle, rgba(251, 170, 52, 0.4), transparent 70%);
+}
+
+.planet-doge .planet-icon {
+  font-size: 44px;
+}
+
+/* 背景遮罩 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 99;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* 说明卡片 */
+.info-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 90vw);
+  background: var(--card);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow), 0 0 40px rgba(139, 92, 246, 0.2);
+  z-index: 100;
+  animation: cardAppear 0.4s ease-out;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.info-card.hidden {
+  display: none;
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #fff;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* BTC 卡片样式 */
+.info-card.btc .card-icon {
+  background: linear-gradient(135deg, #f7931a, #e67e00);
+  color: #fff;
+}
+
+.info-card.btc {
+  border-color: rgba(247, 147, 26, 0.4);
+  box-shadow: var(--shadow), 0 0 40px rgba(247, 147, 26, 0.2);
+}
+
+/* ETH 卡片样式 */
+.info-card.eth .card-icon {
+  background: linear-gradient(135deg, #627eea, #4c63d2);
+  color: #fff;
+}
+
+.info-card.eth {
+  border-color: rgba(98, 126, 234, 0.4);
+  box-shadow: var(--shadow), 0 0 40px rgba(98, 126, 234, 0.2);
+}
+
+/* SOL 卡片样式 */
+.info-card.sol .card-icon {
+  background: linear-gradient(135deg, #14f195, #00d4aa);
+  color: #0a0e1a;
+}
+
+.info-card.sol {
+  border-color: rgba(20, 241, 149, 0.4);
+  box-shadow: var(--shadow), 0 0 40px rgba(20, 241, 149, 0.2);
+}
+
+/* XRP 卡片样式 */
+.info-card.xrp .card-icon {
+  background: linear-gradient(135deg, #23292f, #1a1f24);
+  color: #00a2ff;
+  border: 2px solid rgba(0, 162, 255, 0.6);
+}
+
+.info-card.xrp {
+  border-color: rgba(0, 162, 255, 0.4);
+  box-shadow: var(--shadow), 0 0 40px rgba(0, 162, 255, 0.2);
+}
+
+/* DOGE 卡片样式 */
+.info-card.doge .card-icon {
+  background: linear-gradient(135deg, #fbaa34, #d68910);
+  font-size: 28px;
+}
+
+.info-card.doge {
+  border-color: rgba(251, 170, 52, 0.4);
+  box-shadow: var(--shadow), 0 0 40px rgba(251, 170, 52, 0.2);
+}
+
+/* 动画 */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes planetGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes floatBtc {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-12px);
+  }
+}
+
+@keyframes floatEth {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(12px);
+  }
+}
+
+@keyframes floatSol {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(12px);
+  }
+}
+
+@keyframes floatXrp {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(-12px);
+  }
+}
+
+@keyframes floatDoge {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-8px, -12px);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .galaxy-container {
+    width: min(500px, 90vw);
+    height: min(500px, 90vw);
+  }
+
+  .planet {
+    width: 80px;
+    height: 80px;
+  }
+
+  .planet-icon {
+    font-size: 36px;
+  }
+
+  .planet-name {
+    font-size: 12px;
+    bottom: -24px;
+  }
+
+  .center-core {
+    width: 100px;
+    height: 100px;
+  }
+
+  .core-text {
+    font-size: 12px;
+  }
+
+  .info-card {
+    padding: 24px;
+  }
+
+  .card-header h2 {
+    font-size: 24px;
+  }
+
+  .card-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .planet-doge {
+    top: 15%;
+    right: 15%;
+  }
+
+  .info-card {
+    padding: 20px;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+
